@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestionează echipamente IT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #343a40;
+            color: black;
+            padding: 20px;
+        }
+        .sidebar a {
+            color: black;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: #f8f9fa;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" style="
+    width: 230px;
+    background: linear-gradient(180deg, #1e272e 0%, #2f3640 100%);
+    color: #f5f6fa;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+">
+
+    <div>
+        <!-- Header cu utilizatorul -->
+        <div style="margin-bottom: 25px; text-align: center;">
+            <h5 style="margin: 0; color: #dcdde1;">👋 Bun venit,</h5>
+            <p style="margin: 5px 0 0; font-weight: bold; color: #00a8ff;">
+                {{ session.get('username', 'Utilizator') }}
+            </p>
+        </div>
+
+        <!-- Meniu echipamente -->
+        <h4 style="color: #dcdde1; margin-bottom: 20px;">📂 Echipamente</h4>
+        <nav style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="/" style="color: #f5f6fa; text-decoration: none; padding: 8px 10px; border-radius: 6px; transition: 0.2s;">📋 Toate</a>
+            <a href="/filter/Laptop" style="color: #f5f6fa; text-decoration: none; padding: 8px 10px; border-radius: 6px; transition: 0.2s;">💻 Laptop</a>
+            <a href="/filter/Monitor" style="color: #f5f6fa; text-decoration: none; padding: 8px 10px; border-radius: 6px; transition: 0.2s;">🖥️ Monitor</a>
+            <a href="/filter/Casti" style="color: #f5f6fa; text-decoration: none; padding: 8px 10px; border-radius: 6px; transition: 0.2s;">🎧 Căști</a>
+            <a href="/filter/Mouse" style="color: #f5f6fa; text-decoration: none; padding: 8px 10px; border-radius: 6px; transition: 0.2s;">🖱️ Mouse</a>
+        </nav>
+
+        <hr style="border-color: #718093; margin: 20px 0;">
+        <a href="/adauga" class="btn btn-success w-100" style="background-color: #44bd32; border: none; color: white;">➕ Adaugă echipament</a>
+
+        <!-- Sectiune Users doar pentru admin -->
+        {% if session.get('username') == 'admin' %}
+        <hr style="border-color: #718093; margin: 20px 0;">
+        <h4 style="color: #dcdde1; margin-bottom: 10px;">👥 Utilizatori</h4>
+        <nav style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="/users" style="color: #f5f6fa; text-decoration: none; padding: 8px 10px; border-radius: 6px; transition: 0.2s;">👤 Toți utilizatorii</a>
+        </nav>
+        <hr>
+        <a href="/export" class="btn btn-warning w-100">📤 Export Excel</a>
+        {% endif %}
+    </div>
+
+    <!-- Logout jos -->
+    <div style="margin-top: 30px;">
+        <hr style="border-color: #718093;">
+        <a href="/logout" class="btn btn-danger w-100" style="background-color: #e84118; border: none; color: white;">🚪 Logout</a>
+    </div>
+</div>
+
+
+
+
+<!-- Content -->
+<div class="content">
+    <h2 class="mb-3">📋 {{ titlu }}</h2>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th><th>Tip</th><th>Marca</th><th>Model</th><th>Stare</th><th>Descriere</th><th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in echipamente %}
+            <tr>
+                <td>{{ e[0] }}</td>
+                <td>{{ e[1] }}</td>
+                <td>{{ e[2] }}</td>
+                <td>{{ e[3] }}</td>
+                <td>{{ e[4] }}</td>
+                <td>{{ e[5] }}</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/modifica/{{ e[0] }}">🛠️ Modifică</a>
+                    <a class="btn btn-danger btn-sm" href="/sterge/{{ e[0] }}">❌ Șterge</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+</body>
+</html>

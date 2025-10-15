@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🛠️ Modificare stare echipament</h2>
+<form method="POST" class="card p-3 shadow-sm">
+  <p><b>ID:</b> {{ echip[0] }}</p>
+  <p><b>Tip:</b> {{ echip[1] }}</p>
+  <p><b>Marca:</b> {{ echip[2] }}</p>
+  <p><b>Model:</b> {{ echip[3] }}</p>
+  <p><b>Stare actuală:</b> {{ echip[4] }}</p>
+
+  <div class="mb-3">
+    <label class="form-label">Noua stare:</label>
+    <select name="stare" class="form-select">
+      <option>disponibil</option>
+      <option>alocat</option>
+      <option>defect</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Actualizează</button>
+  <a href="/" class="btn btn-secondary">⏪ Înapoi</a>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-left: 250px; padding: 30px;">
+    <h2>👥 Lista utilizatorilor</h2>
+    <p>Această pagină este vizibilă doar pentru <b>administrator</b>.</p>
+
+    <table border="1" cellpadding="8" style="border-collapse: collapse; width: 60%;">
+        <tr style="background-color: #2f3640; color: white;">
+            <th>Username</th>
+            <th>Rol</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/" class="btn btn-secondary">⬅️ Înapoi la echipamente</a>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>➕ Adăugare echipament</h2>
+<form method="POST" class="card p-3 shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Tip:</label>
+    <select name="tip" class="form-select">
+      <option>Laptop</option>
+      <option>Monitor</option>
+      <option>Casti</option>
+      <option>Mouse</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">ID:</label>
+    <input name="id" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Marca:</label>
+    <input name="marca" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Model:</label>
+    <input name="model" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Atribut specific:</label>
+    <input name="extra" class="form-control">
+  </div>
+  <button type="submit" class="btn btn-success">Adaugă</button>
+  <a href="/" class="btn btn-secondary">⏪ Înapoi</a>
+  {% if error %}
+<div style="color: white; background-color: red; padding: 10px; border-radius: 6px; margin-bottom: 10px;">
+    {{ error }}
+</div>
+{% endif %}
+
+</form>
+{% endblock %}
